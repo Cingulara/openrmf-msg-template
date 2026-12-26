@@ -5,19 +5,22 @@ Messaging service to respond to internal API requests to receive artifact and te
 * openrmf.template.read
 
 ## Running the NATS docker images
-* docker run --rm --name nats-main -p 4222:4222 -p 6222:6222 -p 8222:8222 nats:2.1.2-linux
-* this is the default and lets you run a NATS server version 2.x (as of 12/2019)
+* docker run --rm --name nats-main -p 4222:4222 -p 6222:6222 -p 8222:8222 nats:2.15.4-alpine3.25
+* this is the default and lets you run a NATS server version 2.x (as of 12/2026)
 * just runs in memory and no streaming (that is separate)
 
 ## What is required
-* .NET Core 3.x
-* running `dotnet add package NATS.Client` to add the package
+* .NET 10.x
+* running `dotnet add package NATS.Net` to add the package
 * dotnet restore to pull in all required libraries
-* The C# NATS client library available at https://github.com/nats-io/csharp-nats
+* The C# NATS.Net library 
+* Set `NATSSERVERURL` to the NATS server URL (defaults to `nats://localhost:4222`).
+* The `openrmf.template.read` responder accepts UTF-8 requests and replies with the existing compressed, base64-encoded checklist payload.
 
 ## Making your local Docker image
 * make build
-* make latest
+* make docker
+* make dockerhub
 
 ## creating the database user
 * ~/mongodb/bin/mongo 'mongodb://root:myp2ssw0rd@localhost'
